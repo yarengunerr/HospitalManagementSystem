@@ -1,0 +1,1 @@
+﻿<%@ WebHandler Language="C#" CodeBehind="FileUploader.ashx.cs" Class="HastaneYonetim.Yonetim.FileUploader" %>

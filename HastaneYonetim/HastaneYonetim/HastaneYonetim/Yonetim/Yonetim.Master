@@ -1,0 +1,744 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Yonetim.Master.cs" Inherits="HastaneYonetim.Yonetim.Yonetim" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hastane Yönetim Paneli</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback" />
+    <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css" />
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="plugins/overlayScrollbars/css/OverlayScrollbars.min.css" />
+    <link rel="stylesheet" href="plugins/toastr/toastr.min.css" />
+    <link rel="stylesheet" href="plugins/ekko-lightbox/ekko-lightbox.css" />
+    <link rel="stylesheet" href="plugins/icheck-bootstrap/icheck-bootstrap.min.css" />
+
+    <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css" />
+    <link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" />
+
+    <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css" />
+    <link rel="stylesheet" href="plugins/summernote/summernote-bs4.min.css" />
+    <link rel="stylesheet" href="plugins/dropzone/dropzone.css" />
+    <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css" />
+    <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css" />
+    <link rel="stylesheet" href="plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css" />
+    <link rel="stylesheet" href="plugins/select2/css/select2.min.css" />
+    <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" />
+    <link rel="stylesheet" href="dist/css/adminlte.css" />
+    <link rel="stylesheet" href="dist/css/cms.css" />
+    <link href="dist/css/emoji.css" rel="stylesheet" />
+    <script src="plugins/jquery/jquery.min.js"></script>
+    <script src="plugins/jquery-ui/jquery-ui.min.js"></script>
+
+    <style>
+        .copyright {
+            text-align: right;
+        }
+    </style>
+    <script>
+        // JavaScript Document
+        function HariciLinkler() {
+            "use strict";
+            if (!document.getElementsByTagName) { return; }
+            var linkler = document.getElementsByTagName("a");
+            var linklerAdet = linkler.length;
+            for (var i = 0; i < linklerAdet; i++) {
+                var tekLink = linkler[i];
+                if (tekLink.getAttribute("href") && (tekLink.getAttribute("rel") === "external" || tekLink.getAttribute("rel") === "external nofollow")) {
+                    tekLink.target = "_blank";
+                }
+            }
+        }
+        function PlaySound() {
+            var url = "img/msc/gotitem.mp3";
+            $("#playTarget").attr("src", url);
+        }
+        window.onload = function () {
+            <%=script %>
+        };
+        $(document).ready(function () {
+            var deger = window.location.href;
+            for (var i = 0; i < $(".mt-2 > ul > li").length; i++) {
+                if (deger.indexOf($(".mt-2 li a").eq(i).attr("href")) != -1) {
+                    $(".mt-2 li").removeClass("menu-is-opening menu-open");
+                    $(".mt-2 li").eq(i).addClass("menu-is-opening menu-open");
+                    $(".mt-2 li").eq(i).closest('ul').closest('li').eq(0).addClass("menu-is-opening menu-open");
+                    $(".mt-2 li").eq(i).closest('ul').closest('li').eq(0).closest('ul').closest('li').eq(0).addClass("menu-is-opening menu-open");
+                }
+            }
+        });
+    </script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
+    <form id="form1" runat="server">
+        <div class="wrapper">
+            <div class="preloader flex-column justify-content-center align-items-center" style="height: 59px;">
+                <img class="animation__wobble" src="img/logo2.png" alt="Özen Pres" style="display: none;">
+            </div>
+
+            <nav class="main-header navbar navbar-expand navbar-dark">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a></li>
+                </ul>
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"></li>
+                </ul>
+            </nav>
+
+            <aside class="main-sidebar sidebar-dark-primary elevation-4">
+                <a href="/Yonetim/Default.aspx" class="brand-link" style="padding-top: 16px; padding-bottom: 10px;"></a>
+
+                <div class="sidebar">
+                    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                        <div class="image user-icon">
+                            <i class="fas fa-user-alt"></i>
+                        </div>
+                        <div class="info">
+                            <asp:Literal runat="server" ID="ltrlUserLink"></asp:Literal>
+                            <asp:Label runat="server" ID="lblName"></asp:Label>
+                            </a>
+                        </div>
+                        <div class="logout">
+                            <a href="Cikis.aspx">
+                                <i class="fas fa-power-off"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Menu -->
+                    <nav class="mt-2">
+                        <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+                            <li class="nav-item menu-open">
+                                <a href="/Yonetim/default.aspx" class="nav-link active">
+                                    <i class="nav-icon fas fa-home"></i>
+                                    <p>Anasayfa</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/Yonetim/Hastalar.aspx" class="nav-link">
+                                    <i class="nav-icon fa fa-bars"></i>
+                                    <p>Hasta Yönetimi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/Yonetim/Doktorlar.aspx" class="nav-link">
+                                    <i class="nav-icon fa fa-bars"></i>
+                                    <p>Doktor Yönetimi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/Yonetim/TibbiRaporlar.aspx" class="nav-link">
+                                    <i class="nav-icon fa fa-bars"></i>
+                                    <p>Rapor Yönetimi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/Yonetim/Randevular.aspx" class="nav-link">
+                                    <i class="nav-icon fa fa-bars"></i>
+                                    <p>Randevu Yönetimi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/Yonetim/Kullanicilar.aspx" class="nav-link">
+                                    <i class="nav-icon fa fa-bars"></i>
+                                    <p>Kullanıcı Yönetimi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/Yonetim/Yoneticiler.aspx" class="nav-link">
+                                    <i class="nav-icon fas fa-images"></i>
+                                    <p>Yöneticiler</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div class="content-wrapper">
+                <div class="content-header">
+                    <div class="container-fluid">
+                        <div class="row mb-2">
+                            <div class="col-sm-6">
+                                <h1 class="m-0">
+                                    <asp:Label runat="server" ID="lblRouteHead"></asp:Label></h1>
+                            </div>
+                            <div class="col-sm-6">
+                                <ol class="breadcrumb float-sm-right">
+                                    <asp:Literal runat="server" ID="ltrlLink"></asp:Literal>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+
+
+            <footer class="main-footer" style="position: relative; display: table; float: right; width: 100%;">
+               
+            </footer>
+        </div>
+
+        <!-- REQUIRED SCRIPTS -->
+        <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+        <script src="plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+        <script src="plugins/ekko-lightbox/ekko-lightbox.js"></script>
+
+        <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+        <script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+        <script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+        <script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+        <script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+        <script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+        <script src="plugins/jszip/jszip.min.js"></script>
+        <script src="plugins/pdfmake/pdfmake.min.js"></script>
+        <script src="plugins/pdfmake/vfs_fonts.js"></script>
+        <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+        <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
+        <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+
+        <script src="plugins/sweetalert2/sweetalert2.min.js"></script>
+        <script src="plugins/toastr/toastr.min.js"></script>
+        <script src="plugins/select2/js/select2.full.min.js"></script>
+        <script src="dist/js/adminlte.js"></script>
+
+        <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+        <script src="plugins/jquery-validation/additional-methods.min.js"></script>
+
+        <script src="plugins/moment/moment.min.js"></script>
+        <script src="plugins/inputmask/jquery.inputmask.min.js"></script>
+
+        <script src="plugins/daterangepicker/daterangepicker.js"></script>
+
+        <script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+
+        <script src="../ckeditor/ckeditor.js" type="text/javascript"></script>
+        <script src="../ckfinder/ckfinder.js" type="text/javascript"></script>
+        <script src="plugins/summernote/summernote-bs4.min.js"></script>
+        <script src="plugins/summernote/lang/summernote-tr-TR.min.js"></script>
+
+        <script src="plugins/dropzone/dropzone.js"></script>
+
+        <script src="plugins/bs-stepper/js/bs-stepper.min.js"></script>
+
+        <script src="plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
+
+        <!-- PAGE PLUGINS -->
+        <script src="plugins/jquery-mousewheel/jquery.mousewheel.js"></script>
+        <script src="plugins/raphael/raphael.min.js"></script>
+        <script src="plugins/jquery-mapael/jquery.mapael.min.js"></script>
+        <script src="plugins/jquery-mapael/maps/usa_states.min.js"></script>
+        <script src="plugins/chart.js/Chart.min.js"></script>
+
+        <script src="dist/js/config.js"></script>
+        <script src="dist/js/util.js"></script>
+        <script src="dist/js/jquery.emojiarea.js"></script>
+        <script src="dist/js/emoji-picker.js"></script>
+
+        <script src="dist/js/demo.js"></script>
+
+        <script>
+            $(function () {
+
+            });
+            $(document).ready(function () {
+                prth_limiter.init();
+
+                window.emojiPicker = new EmojiPicker({
+                    emojiable_selector: '[data-emojiable=true]',
+                    assetsPath: '/Yonetim/dist/img',
+                    popupButtonClasses: 'far fa-smile'
+                });
+                window.emojiPicker.discover();
+            });
+
+            function pageLoad() {
+                $(".sidebar").overlayScrollbars({});
+
+                var Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+
+                //Money Euro
+                $('[data-mask]').inputmask()
+
+                //Initialize Select2 Elements
+                $('.select2').select2();
+
+                //Timepicker
+                $('.timepicker').datetimepicker({ format: 'HH:mm', locale: 'tr' })
+
+                //Date range picker
+                $('.datepicker').daterangepicker({
+                    language: "tr-TR",
+                    locale: {
+                        format: "MM.DD.YYYY",
+                        separator: " / ",
+                        applyLabel: "Uygula",
+                        cancelLabel: "İptal",
+                        fromLabel: "From",
+                        toLabel: "To",
+                        customRangeLabel: "Custom",
+                        daysOfWeek: ["Pa", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"],
+                        monthNames: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+                        firstDay: 1
+                    }
+                });
+                $('.datepicker').on('change', function (e) {
+                    $("#ContentPlaceHolder1_BtnDate").click();
+                });
+
+                //Bootstrap Duallistbox
+                $('.duallistbox').bootstrapDualListbox({
+                    infoText: "",
+                    infoTextFiltered: "",
+                    infoTextEmpty: "",
+                    filterPlaceHolder: 'Ara',
+                    moveAllLabel: 'Hepsini Taşı',
+                    removeAllLabel: 'Hepsini Sil'
+                });
+
+
+                $('#grdMain').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10,
+                    "searching": false,
+                    "info": false,
+                    "order": [[2, "desc"]],
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                $('#grdMainStore').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10,
+                    "searching": false,
+                    "info": false,
+                    "order": [[2, "desc"]],
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                $('#grdMainStoreBG').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10,
+                    "searching": false,
+                    "info": false,
+                    "order": [[2, "desc"]],
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                $('#grdMainStoreGA').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10,
+                    "searching": false,
+                    "info": false,
+                    "order": [[2, "desc"]],
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                $('#grdTable').DataTable({
+                    "searching": false,
+                    "info": false,
+                    "paging": false,
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+
+                $('#grdListe').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10,
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                $('#grdListe2').DataTable({
+                    "aLengthMenu": [[10, 20, 50, 75, -1], [10, 20, 50, 75, "All"]],
+                    "iDisplayLength": 10, "order": [[5, "desc"]],
+                    stateSave: true,
+                    stateSaveCallback: function (settings, data) {
+                        localStorage.setItem('DataTables_' + settings.sInstance, JSON.stringify(data));
+                    },
+                    stateLoadCallback: function (settings) {
+                        return JSON.parse(localStorage.getItem('DataTables_' + settings.sInstance));
+                    }
+                });
+
+                var buttonCommon = {
+                    exportOptions: {
+                        format: {
+                            body: function (data, row, column, node) {
+                                data = data.replace(/<br\s*\/?>/gmi, '\n\n');
+                                return data;
+                            }
+                        }
+                    }
+                };
+
+                $('#grdExport').DataTable({
+                    responsive: true, lengthChange: false, autoWidth: false,
+                    buttons: [
+                        $.extend(true, {}, buttonCommon, {
+                            extend: 'copyHtml5'
+                        }),
+                        $.extend(true, {}, buttonCommon, {
+                            extend: 'excelHtml5',
+                            title: 'Espressolab-' + moment().format('DDMMYYYY') + "-" + moment().format('hhmmss')
+                        }),
+                        $.extend(true, {}, buttonCommon, {
+                            extend: 'pdfHtml5',
+                            orientation: 'landscape',
+                            title: 'Espressolab-' + moment().format('DDMMYYYY') + "-" + moment().format('hhmmss'),
+                            customize: function (doc) { doc.pageMargins = [10, 10, 10, 10]; }
+                        })
+                    ],
+                    language: {
+                        buttons: {
+                            copyTitle: 'Tablo Kopyalandı.',
+                            copySuccess: {
+                                _: 'Kopyalanan Satır Sayısı: %d',
+                                1: '1 Satır Kopyalandı'
+                            }
+                        }
+                    }
+                }).buttons().container().appendTo('#grdExport_wrapper .col-md-6:eq(0)');
+
+                $('#grdExport2').DataTable({
+                    responsive: true, lengthChange: false, autoWidth: false, "order": [[6, "asc"]],
+                    buttons: [
+                        $.extend(true, {}, buttonCommon, {
+                            extend: 'copyHtml5'
+                        }),
+                        //$.extend(true, {}, buttonCommon, {
+                        //    extend: 'excelHtml5',
+                        //    title: 'Espressolab-' + moment().format('DDMMYYYY') + "-" + moment().format('hhmmss')
+                        //}),
+                        $.extend(true, {}, buttonCommon, {
+                            extend: 'pdfHtml5',
+                            orientation: 'landscape',
+                            title: 'Espressolab-' + moment().format('DDMMYYYY') + "-" + moment().format('hhmmss'),
+                            customize: function (doc) { doc.pageMargins = [10, 10, 10, 10]; }
+                        })
+                    ],
+                    language: {
+                        buttons: {
+                            copyTitle: 'Tablo Kopyalandı.',
+                            copySuccess: {
+                                _: 'Kopyalanan Satır Sayısı: %d',
+                                1: '1 Satır Kopyalandı'
+                            }
+                        }
+                    }
+                }).buttons().container().appendTo('#grdExport2_wrapper .col-md-6:eq(0)');
+
+                bsCustomFileInput.init();
+            }
+
+            function grdListExpand() {
+                if ($.fn.dataTable.isDataTable('#grdListe')) {
+                    $('#grdListe').DataTable().destroy();
+                }
+                $('#grdListe').DataTable({
+                    paging: false,
+                    stateSave: false
+                });
+            }
+
+            $(".priceExt").focusout(function () {
+                var price = $(this).val();
+                if (price.length == 1) {
+                    price = price + "0";
+                } else if (price.length == 0) {
+                    price = "00";
+                }
+                $(this).val(price);
+            });
+            $(".price").focusout(function () {
+                var price = $(this).val();
+                if (price.length == 0) {
+                    price = "0";
+                }
+                $(this).val(price);
+            });
+            $(".number").keypress(function (e) {
+                olay = document.all ? window.event : e;
+                tus = document.all ? olay.keyCode : olay.which;
+                if (tus < 48 || tus > 57) {
+                    if (document.all) { olay.returnValue = false; } else { olay.preventDefault(); }
+                }
+            });
+            function SayiKontrol(e) {
+                olay = document.all ? window.event : e;
+                tus = document.all ? olay.keyCode : olay.which;
+                if (tus < 48 || tus > 57) {
+                    if (document.all) { olay.returnValue = false; } else { olay.preventDefault(); }
+                }
+            }
+
+            $("#chkGalleryShow").change(function () {
+                if (this.checked) {
+                    $("#collapseGallery").addClass("show");
+                } else {
+                    $("#collapseGallery").removeClass("show");
+                }
+            });
+
+            $("#ContentPlaceHolder1_chkIcerikList").change(function () {
+                if (this.checked) {
+                    $("#icerik").addClass("hide");
+                    $("#icerikDrp").addClass("show");
+                } else {
+                    $("#icerik").removeClass("hide");
+                    $("#icerikDrp").removeClass("show");
+                }
+            });
+
+            CheckImage(document.getElementById('ContentPlaceHolder1_uplResim'));
+            CheckImage(document.getElementById('ContentPlaceHolder1_uplResim2'));
+            CheckImage(document.getElementById('ContentPlaceHolder1_uplResimEn'));
+            CheckImage(document.getElementById('ContentPlaceHolder1_uplResimDe'));
+
+            //var warning = document.getElementById('warning');
+            function CheckImage(images) {
+                if (images != null) {
+                    images.addEventListener("change", function () {
+                        var filename = images.files[0].name;
+                        var filext = filename.substring(filename.lastIndexOf(".") + 1);
+                        if (filext == "jpg" || filext == "gif" || filext == "png" || filext == "JPG" || filext == "GIF" || filext == "PNG") {
+                            //addIsValidation();
+                            addThisIsValidation(images);
+                            return true;
+                        } else {
+                            images.files[0] = null;
+                            addThisIsInValidation(images);
+                            $(document).Toasts('create', {
+                                autohide: true, delay: 2500,
+                                class: 'bg-warning',
+                                title: 'Resim Yükleme Hatası',
+                                body: 'Resim JPG, JPEG, PNG, GIF uzantılarında olmalıdır.'
+                            });
+                        }
+                    });
+                }
+            }
+
+            CheckFile(document.getElementById('ContentPlaceHolder1_uplDosya'));
+            function CheckFile(files) {
+                if (files != null) {
+                    files.addEventListener("change", function () {
+                        var filename = files.files[0].name;
+                        var filext = filename.substring(filename.lastIndexOf(".") + 1);
+                        if (filext == "jpg" || filext == "gif" || filext == "png" || filext == "JPG" || filext == "GIF" || filext == "PNG" ||
+                            filext == "pdf" || filext == "PDF" || filext == "xls" || filext == "xlsx" || filext == "doc" || filext == "docx") {
+                            addThisIsValidation(files);
+                            return true;
+                        } else {
+                            files.files[0] = null;
+                            addThisIsInValidation(files);
+                            $(document).Toasts('create', {
+                                autohide: true, delay: 2500,
+                                class: 'bg-warning',
+                                title: 'Dosya Yükleme Hatası',
+                                body: 'Dosya DOC,DOCX,XLS,XLSX,PDF,JPG,PNG uzantılarında olmalıdır.'
+                            });
+                        }
+                    });
+                }
+            }
+
+            function addThisIsValidation(value) {
+                $('#' + value.id).addClass('is-valid');
+                $('#' + value.id).removeClass('is-invalid');
+                $('#ContentPlaceHolder1_btnEkle').removeClass('disabled');
+                $('#ContentPlaceHolder1_btnDuzenle').removeClass('disabled');
+            }
+            function addThisIsInValidation(value) {
+                $('#' + value.id).removeClass('is-valid');
+                $('#' + value.id).addClass('is-invalid');
+                $('#ContentPlaceHolder1_btnEkle').addClass('disabled');
+                $('#ContentPlaceHolder1_btnDuzenle').addClass('disabled');
+            }
+
+            function addIsValidation() {
+                $('#ContentPlaceHolder1_uplResim').addClass('is-valid');
+                $('#ContentPlaceHolder1_uplResim').removeClass('is-invalid');
+                $('#ContentPlaceHolder1_uplResimEn').addClass('is-valid');
+                $('#ContentPlaceHolder1_uplResimEn').removeClass('is-invalid');
+                $('#ContentPlaceHolder1_uplResimDe').addClass('is-valid');
+                $('#ContentPlaceHolder1_uplResimDe').addClass('is-valid');
+                $('#ContentPlaceHolder1_uplDosya').addClass('is-valid');
+                $('#ContentPlaceHolder1_uplDosya').removeClass('is-invalid');
+                $('#ContentPlaceHolder1_btnEkle').removeClass('disabled');
+                $('#ContentPlaceHolder1_btnDuzenle').removeClass('disabled');
+            }
+            function addIsInValidation() {
+                $('#ContentPlaceHolder1_uplResim').removeClass('is-valid');
+                $('#ContentPlaceHolder1_uplResim').addClass('is-invalid');
+                $('#ContentPlaceHolder1_uplResimEn').removeClass('is-valid');
+                $('#ContentPlaceHolder1_uplResimEn').addClass('is-invalid');
+                $('#ContentPlaceHolder1_uplResimDe').removeClass('is-valid');
+                $('#ContentPlaceHolder1_uplResimDe').addClass('is-invalid');
+                $('#ContentPlaceHolder1_uplDosya').removeClass('is-valid');
+                $('#ContentPlaceHolder1_uplDosya').addClass('is-invalid');
+
+                $('#ContentPlaceHolder1_btnEkle').addClass('disabled');
+                $('#ContentPlaceHolder1_btnDuzenle').addClass('disabled');
+            }
+
+            function AlertMessage(yazi, type) {
+                if (type == 'success') {
+                    $(document).Toasts('create', {
+                        autohide: true, delay: 4000,
+                        class: 'bg-success',
+                        title: yazi
+                    });
+                } else if (type == 'warning') {
+                    $(document).Toasts('create', {
+                        autohide: true, delay: 4000,
+                        class: 'bg-warning',
+                        title: yazi
+                    });
+                } else if (type == 'error') {
+                    $(document).Toasts('create', {
+                        autohide: true, delay: 4000,
+                        class: 'bg-danger',
+                        title: yazi
+                    });
+                } else if (type == 'maroon') {
+                    $(document).Toasts('create', {
+                        autohide: true, delay: 4000,
+                        class: 'bg-maroon',
+                        title: yazi
+                    });
+                }
+            }
+
+            var delConfirmed = false;
+            function ConfirmDeleteDialog(obj, dialogText) {
+                var result = confirm(dialogText);
+                if (result == true) {
+                    delConfirmed = true;
+                } else {
+                    delConfirmed = false;
+                }
+
+                return delConfirmed;
+            }
+
+            $(document).on("click", '[data-toggle="lightbox"]', function (event) {
+                event.preventDefault();
+                $(this).ekkoLightbox();
+            });
+
+
+            // DropzoneJS Code Start
+            Dropzone.autoDiscover = false;
+            //Galeri Dropzonejs 
+            $("#dZUploadGallery").dropzone({
+                url: "ImgUploader.ashx",
+                autoProcessQueue: false,
+                uploadMultiple: true,
+                parallelUploads: 100,
+                maxFiles: 20,
+                dictMaxFilesExceeded: "Kabul Edilen Resim Miktarını Aştınız!",
+                acceptedFiles: "image/*",
+                dictDefaultMessage: "Resim .jpg,.png veya .gif uzantılarında olmalıdır.",
+                addRemoveLinks: true,
+                dictRemoveFile: "Sil",
+                init: function () {
+                    var submitButton = document.querySelector("#submit-all");
+                    var wrapperThis = this;
+
+                    submitButton.addEventListener("click", function () {
+                        wrapperThis.processQueue();
+                    });
+                },
+                success: function (file, response) {
+                    var imgName = response;
+                    file.previewElement.classList.add("dz-success");
+                },
+                error: function (file, response) {
+                    file.previewElement.classList.add("dz-error");
+                }
+            });
+
+            //Dokuman Dropzonejs 
+            $("#dZUploadDokuman").dropzone({
+                url: "FileUploader.ashx",
+                autoProcessQueue: false,
+                uploadMultiple: true,
+                parallelUploads: 100,
+                maxFiles: 15,
+                dictMaxFilesExceeded: "Kabul Edilen Dosya Miktarını Aştınız!",
+                acceptedFiles: ".xls,.xlsx,.docx,.pdf,.jpg,.jpeg,.png,.gif",
+                dictDefaultMessage: "Resim .jpg,.png veya .gif uzantılarında olmalıdır.",
+                addRemoveLinks: true,
+                dictRemoveFile: "Sil",
+                init: function () {
+                    var submitButton = document.querySelector("#submit-docs");
+                    var wrapperThis = this;
+
+                    submitButton.addEventListener("click", function () {
+                        wrapperThis.processQueue();
+                    });
+                },
+                success: function (file, response) {
+                    var imgName = response;
+                    file.previewElement.classList.add("dz-success");
+                },
+                error: function (file, response) {
+                    file.previewElement.classList.add("dz-error");
+                }
+            });
+            // DropzoneJS Demo Code End
+        </script>
+    </form>
+</body>
+</html>

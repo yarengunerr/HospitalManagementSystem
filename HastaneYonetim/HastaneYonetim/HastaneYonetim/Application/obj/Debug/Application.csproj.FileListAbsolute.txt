@@ -1,0 +1,9 @@
+C:\Users\asker\source\repos\HastaneYonetim\Application\obj\Debug\Application.csproj.AssemblyReference.cache
+C:\Users\asker\source\repos\HastaneYonetim\Application\obj\Debug\Application.csproj.CoreCompileInputs.cache
+C:\Users\asker\source\repos\HastaneYonetim\Application\bin\Debug\Application.dll
+C:\Users\asker\source\repos\HastaneYonetim\Application\bin\Debug\Application.pdb
+C:\Users\asker\source\repos\HastaneYonetim\Application\bin\Debug\Engine.dll
+C:\Users\asker\source\repos\HastaneYonetim\Application\bin\Debug\Engine.pdb
+C:\Users\asker\source\repos\HastaneYonetim\Application\obj\Debug\Application.csproj.CopyComplete
+C:\Users\asker\source\repos\HastaneYonetim\Application\obj\Debug\Application.dll
+C:\Users\asker\source\repos\HastaneYonetim\Application\obj\Debug\Application.pdb
